@@ -26,19 +26,24 @@
   <header>
     <button id="retour" class="lien"></button>
     <p id="etat" role="status"></p>
-    <nav><button class="lien" data-va="#/b">Bâtiments</button><button class="lien" id="loupe">Chercher</button></nav>
+    <nav><button class="lien" id="versListe" hidden>Voir la liste</button><button class="lien" data-va="#/b">Bâtiments</button><button class="lien" id="loupe">Chercher</button></nav>
   </header>
   <main id="accueil" hidden></main>
   <main id="tri" hidden>
     <section id="objet"><h1 id="titre" tabindex="-1"></h1><p id="sous"></p><div id="couleurs" role="group" aria-label="Couleurs"></div></section>
     <section id="feuille" class="feuille" aria-label="Où on peut le trouver"><div id="lieux"></div><p id="resume" aria-live="polite"></p><label id="apart" class="case"><input type="checkbox"><span>Seulement cette couleur</span></label><div id="autres"></div><div id="boutons"></div></section>
   </main>
+  <main id="liste" hidden>
+    <h1 id="listeNom"></h1>
+    <div id="listeChoix"></div>
+    <div id="listeTout"></div>
+  </main>
   <main id="bats" hidden>
     <section id="maquette"><h1 id="lieuNom"></h1><p id="batNom"></p><div id="batNav"></div></section>
     <section id="dedans"></section>
   </main>
 </div>
-<dialog id="chercher" aria-label="Chercher un objet"><form method="dialog"><input id="mot" type="search" placeholder="Nom de l'objet, du mod ou de la classe" autocomplete="off"><button class="lien">Fermer</button></form><p id="combien" role="status"></p><div id="trouves" class="grille"></div></dialog>
+<dialog id="chercher" aria-label="Chercher un objet"><form method="dialog"><input id="mot" type="search" placeholder="Nom de l'objet, du mod ou de la classe" autocomplete="off"><button class="lien">Fermer</button></form><p id="combien" role="status"></p><div id="trouves"></div></dialog>
 <noscript><p style="padding:40px">Ce site a besoin de JavaScript.</p></noscript>
 <script type="module" src="app.js"></script>
 </body>
