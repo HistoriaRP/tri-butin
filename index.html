@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0a09">
+<title>Le tri du butin · Requiem Apocalypse</title>
+<link rel="icon" href="matiere/icone.svg">
+<link rel="stylesheet" href="polices.css">
+<link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="lib/three.module.min.js">
+</head>
+<body class="noir">
+<canvas id="scene" aria-label="Objet en 3D : glisse pour le tourner, molette pour l'approcher"></canvas>
+<form id="porte" hidden>
+  <img src="matiere/nom-peint.webp" alt="Requiem Apocalypse" width="420">
+  <h1>Le tri du butin</h1>
+  <p>Réservé au staff. Ce sont les mêmes accès que le site « À valider ».</p>
+  <label>Ton nom<input id="nom" autocomplete="username" autocapitalize="words" required></label>
+  <label>Ton mot de passe<input id="mdp" type="password" autocomplete="current-password" required></label>
+  <p id="erreur" role="alert"></p>
+  <button class="bt fort">Allumer la lampe</button>
+</form>
+<div id="appli" hidden>
+  <header>
+    <button id="retour" class="lien"></button>
+    <p id="etat" role="status"></p>
+    <nav><button class="lien" data-va="#/b">Bâtiments</button><button class="lien" id="loupe">Chercher</button></nav>
+  </header>
+  <main id="accueil" hidden></main>
+  <main id="tri" hidden>
+    <section id="objet"><h1 id="titre" tabindex="-1"></h1><p id="sous"></p><div id="couleurs" role="group" aria-label="Couleurs"></div></section>
+    <section id="feuille" class="feuille" aria-label="Où on peut le trouver"><div id="lieux"></div><p id="resume" aria-live="polite"></p><label id="apart" class="case"><input type="checkbox"><span>Seulement cette couleur</span></label><div id="autres"></div><div id="boutons"></div></section>
+  </main>
+  <main id="bats" hidden>
+    <section id="maquette"><h1 id="lieuNom"></h1><p id="batNom"></p><div id="batNav"></div></section>
+    <section id="dedans"></section>
+  </main>
+</div>
+<dialog id="chercher" aria-label="Chercher un objet"><form method="dialog"><input id="mot" type="search" placeholder="Nom de l'objet, du mod ou de la classe" autocomplete="off"><button class="lien">Fermer</button></form><p id="combien" role="status"></p><div id="trouves" class="grille"></div></dialog>
+<noscript><p style="padding:40px">Ce site a besoin de JavaScript.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
